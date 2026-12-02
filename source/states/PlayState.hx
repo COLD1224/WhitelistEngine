@@ -3836,13 +3836,17 @@ class PlayState extends MusicBeatState
 			while (!endingSong && !paused && !shutdownThread)
 			{
 				if (requiresSyncing)
-					continue;
-
+				{
+				    Sys.sleep(0.01);
+				    continue;
+				}
+				
 				if (gameFroze)
 				{
-					lastCorrectSongPos = Conductor.songPosition;
-					requiresSyncing = true;
-					continue;
+				    lastCorrectSongPos = Conductor.songPosition;
+				    requiresSyncing = true;
+				    Sys.sleep(0.01);
+				    continue;
 				}
 				gameFroze = true;
 
