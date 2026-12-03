@@ -33,7 +33,7 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 		addOption(option);
 
 		var option:Option = new Option('Wiggly Tapping',
-		    "If checked, Boyfriend plays directional animations when Ghost Tapping./n Reqiures Ghost Tapping enabled",
+		    "If checked, Boyfriend plays directional animations when Ghost Tapping.\n Reqiures Ghost Tapping enabled",
 		    'wigglyTapping',
 		    BOOL);
 		addOption(option);
