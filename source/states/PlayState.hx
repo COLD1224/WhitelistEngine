@@ -2789,13 +2789,27 @@ class PlayState extends MusicBeatState
 			goodNoteHit(funnyNote);
 		}
 		else
+		if (ClientPrefs.data.ghostTapping)
 		{
-			if (ClientPrefs.data.ghostTapping)
-				callOnScripts('onGhostTap', [key]);
-			else
-				noteMissPress(key);
+		    callOnScripts('onGhostTap', [key]);
+		
+		    if (ClientPrefs.data.wigglyTapping)
+		    {
+		        var singAnim:String = switch (key)
+		        {
+		            case 0: 'singLEFT';
+		            case 1: 'singDOWN';
+		            case 2: 'singUP';
+		            case 3: 'singRIGHT';
+		            default: null;
+		        };
+		
+		        if (singAnim != null)
+		            boyfriend.playAnim(singAnim, true);
+		    }
 		}
-
+		else
+		    noteMissPress(key);
 		// Needed for the  "Just the Two of Us" achievement.
 		//									- Shadow Mario
 		if(!keysPressed.contains(key)) keysPressed.push(key);
