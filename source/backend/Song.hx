@@ -136,23 +136,69 @@ class Song
 	}
 
 	static var _lastPath:String;
+
 	public static function getChart(jsonInput:String, ?folder:String):SwagSong
 	{
 		if(folder == null) folder = jsonInput;
 		var rawData:String = null;
-		
+	
 		var formattedFolder:String = Paths.formatToSongPath(folder);
 		var formattedSong:String = Paths.formatToSongPath(jsonInput);
 		_lastPath = Paths.json('$formattedFolder/$formattedSong');
-
+	
+		// 1. Try the requested chart first.
 		#if MODS_ALLOWED
 		if(FileSystem.exists(_lastPath))
 			rawData = File.getContent(_lastPath);
 		else
 		#end
 			rawData = Assets.getText(_lastPath);
-
-		return rawData != null ? parseJSON(rawData, jsonInput) : null;
+	
+		if(rawData != null)
+			return parseJSON(rawData, jsonInput);
+	
+		// 2. Fall back to the base game's Test chart.
+		var fallbackPath:String = Paths.getSharedPath('data/Test/$formattedSong.json');
+	
+		#if MODS_ALLOWED
+		if(FileSystem.exists(fallbackPath))
+			rawData = File.getContent(fallbackPath);
+		#else
+		rawData = Assets.getText(fallbackPath);
+		#end
+	
+		if(rawData != null)
+		{
+			_lastPath = fallbackPath;
+			trace('Chart fallback: $jsonInput -> Test/$formattedSong');
+			return parseJSON(rawData, jsonInput);
+		}
+	
+		// 3. Neither chart exists: create a valid empty chart.
+		trace('No chart found for $jsonInput. Using an empty chart.');
+	
+		var emptyChart = {
+			song: formattedSong,
+			notes: [
+				{
+					sectionNotes: [],
+					sectionBeats: 4,
+					mustHitSection: false
+				}
+			],
+			events: [],
+			bpm: 100,
+			needsVoices: false,
+			speed: 1,
+			offset: 0,
+			player1: 'bf',
+			player2: 'dad',
+			gfVersion: 'gf',
+			stage: 'stage',
+			format: 'psych_v1'
+		};
+	
+		return parseJSON(Json.stringify(emptyChart), jsonInput);
 	}
 
 	public static function parseJSON(rawData:String, ?nameForError:String = null, ?convertTo:String = 'psych_v1'):SwagSong
