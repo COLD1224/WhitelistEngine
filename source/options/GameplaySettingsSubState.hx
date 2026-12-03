@@ -135,6 +135,12 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 		option.changeValue = 0.1;
 		addOption(option);
 
+		var option:Option = new Option('Useless Setting', 
+			'Does literally nothing.\n dont enable ts bru', 
+			'uselessSetting',
+			BOOL);
+		addOption(option);
+
 		super();
 	}
 
