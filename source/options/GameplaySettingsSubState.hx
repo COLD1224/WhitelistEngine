@@ -31,6 +31,12 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 			'ghostTapping',
 			BOOL);
 		addOption(option);
+
+		var option:Option = new Option('Wiggly Tapping',
+		    "If checked, Boyfriend plays directional animations when Ghost Tapping./n Reqiures Ghost Tapping enabled",
+		    'wigglyTapping',
+		    BOOL);
+		addOption(option);
 		
 		var option:Option = new Option('Auto Pause',
 			"If checked, the game automatically pauses if the screen isn't on focus.",
