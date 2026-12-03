@@ -170,7 +170,13 @@ class Alphabet extends FlxSpriteGroup
 			if(changeX)
 				x = FlxMath.lerp((targetY * distancePerItem.x) + startPosition.x, x, lerpVal);
 			if(changeY)
-				y = FlxMath.lerp((targetY * 1.3 * distancePerItem.y) + startPosition.y, y, lerpVal);
+				{
+				    var targetPosition:Float = (targetY * 1.3 * distancePerItem.y) + startPosition.y;
+				    y = FlxMath.lerp(targetPosition, y, lerpVal);
+				
+				    if (Math.abs(y - targetPosition) < 0.5)
+				        y = targetPosition;
+				}
 		}
 		super.update(elapsed);
 	}
