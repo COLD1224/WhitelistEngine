@@ -423,7 +423,10 @@ class PsychUIInputText extends FlxSpriteGroup
 				updateCaret();
 			}
 			else if(focusOn == this)
-				focusOn = null;
+			{
+			    focusOn = null;
+			    FlxG.stage.window.textInputEnabled = false;
+			}
 
 			//trace('changed focus to: ' + this);
 		}
