@@ -4906,6 +4906,74 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 			PlayState.SONG.events.push(event.songData);
 	}
 
+	function openSaveAsDifficultyPrompt()
+	{
+		openSubState(new BasePrompt(420, 230, 'Save Chart As Difficulty', function(prompt:BasePrompt)
+		{
+			var presetLabel = new FlxText(0, prompt.bg.y + 58, 180, 'Preset:');
+			presetLabel.screenCenter(X);
+			presetLabel.cameras = prompt.cameras;
+			prompt.add(presetLabel);
+
+			var difficultyInput:PsychUIInputText;
+
+			var presetDropDown = new PsychUIDropDownMenu(0, prompt.bg.y + 78, ['Easy', 'Hard'], function(id:Int, value:String)
+			{
+				difficultyInput.text = value;
+			}, 180);
+			presetDropDown.screenCenter(X);
+			presetDropDown.cameras = prompt.cameras;
+			prompt.add(presetDropDown);
+
+			var nameLabel = new FlxText(0, prompt.bg.y + 101, 180, 'Difficulty name:');
+			nameLabel.screenCenter(X);
+			nameLabel.cameras = prompt.cameras;
+			prompt.add(nameLabel);
+
+			difficultyInput = new PsychUIInputText(0, prompt.bg.y + 120, 180, 'Easy', 8);
+			difficultyInput.screenCenter(X);
+			difficultyInput.cameras = prompt.cameras;
+			prompt.add(difficultyInput);
+
+			var saveButton = new PsychUIButton(0, prompt.bg.y + 165, 'Save', function()
+			{
+				var difficulty = difficultyInput.text.trim();
+				var suffix = Paths.formatToSongPath(difficulty);
+
+				if(suffix.length < 1 || suffix == 'normal')
+				{
+					showOutput('Enter a valid difficulty name other than Normal.', true);
+					return;
+				}
+
+				updateChartData();
+				var chartData = PsychJsonPrinter.print(PlayState.SONG, ['sectionNotes', 'events']);
+				var chartName = Paths.formatToSongPath(PlayState.SONG.song) + '-' + suffix + '.json';
+
+				#if mobile
+				StorageUtil.saveContent(chartName, chartData);
+				Song.chartPath = chartName;
+				reloadNotesDropdowns();
+				showOutput('Chart saved successfully to: saves/$chartName');
+				#else
+				fileDialog.save(chartName, chartData, function()
+				{
+					Song.chartPath = fileDialog.path.replace('\\', '/');
+					reloadNotesDropdowns();
+					showOutput('Chart saved successfully to: ${Song.chartPath}');
+				}, null, function() showOutput('Error on saving chart!', true));
+				#end
+
+				controls.isInSubstate = false;
+				prompt.close();
+			});
+
+			saveButton.screenCenter(X);
+			saveButton.cameras = prompt.cameras;
+			prompt.add(saveButton);
+		}));
+	}
+
 	function saveChart(canQuickSave:Bool = true)
 	{
 		updateChartData();
@@ -4913,7 +4981,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 		if(canQuickSave && Song.chartPath != null)
 		{
 			#if mobile
-			var chartName:String = Paths.formatToSongPath(PlayState.SONG.song) + '.json';
+			var chartName:String = Song.chartPath.substr(Song.chartPath.lastIndexOf('/') + 1);
 			StorageUtil.saveContent(chartName, chartData);
 			#else
 			File.saveContent(Song.chartPath, chartData);
