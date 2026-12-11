@@ -682,6 +682,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 	var ignoreClickForThisFrame:Bool = false;
 	var outputAlpha:Float = 0;
 	var songFinished:Bool = false;
+	var loadedAudioSong:String = null;
 
 	var fileDialog:FileDialogHandler = new FileDialogHandler();
 	var lastFocus:PsychUIInputText;
@@ -2067,8 +2068,16 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 	function loadMusic(?killAudio:Bool = false)
 	{
 		setSongPlaying(false);
-		var time:Float = Conductor.songPosition;
-
+		songFinished = false;
+			
+		var songChanged:Bool = loadedAudioSong != PlayState.SONG.song;
+		var time:Float = songChanged ? 0 : Conductor.songPosition;
+			
+		if(songChanged)
+		{
+		    Conductor.songPosition = 0;
+		    songFinished = false;
+		}
 		if(killAudio)
 		{
 			var sndsToKill:Array<String> = [];
@@ -2096,6 +2105,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 			FlxG.sound.music.pause();
 			FlxG.sound.music.time = time;
 			FlxG.sound.music.onComplete = (function() songFinished = true);
+			loadedAudioSong = PlayState.SONG.song;
 		}
 		catch(e:Exception)
 		{
@@ -3461,7 +3471,19 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 		var objY = 25;
 
 		songNameInputText = new PsychUIInputText(objX, objY, 100, 'None', 8);
-		songNameInputText.onChange = function(old:String, cur:String) PlayState.SONG.song = cur;
+		songNameInputText.onChange = function(old:String, cur:String)
+		{
+		    PlayState.SONG.song = cur;
+		};
+			
+		songNameInputText.onPressEnter = function(e)
+		{
+		    Conductor.songPosition = 0;
+		    songFinished = false;
+		    loadMusic(true);			
+		    FlxG.stage.window.textInputEnabled = false;
+		    PsychUIInputText.focusOn = null;
+		};
 
 		allowVocalsCheckBox = new PsychUICheckBox(objX, objY + 20, 'Allow Vocals', 80, function()
 		{
