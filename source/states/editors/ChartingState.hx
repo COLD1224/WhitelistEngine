@@ -3870,6 +3870,17 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 		btn.text.alignment = LEFT;
 		tab_group.add(btn);
 
+		btnY += 20;
+		var difficultyBtn:PsychUIButton = new PsychUIButton(btnX, btnY, '  Save As Difficulty...', function()
+		{
+			if(!fileDialog.completed) return;
+			upperBox.isMinimized = true;
+			upperBox.bg.visible = false;
+			openSaveAsDifficultyPrompt();
+		}, btnWid);
+		difficultyBtn.text.alignment = LEFT;
+		tab_group.add(difficultyBtn);
+
 		#if !mobile
 		btnY += 20;
 		var btn:PsychUIButton = new PsychUIButton(btnX, btnY, '  Save as...', function()
