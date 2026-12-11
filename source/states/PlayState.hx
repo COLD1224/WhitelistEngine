@@ -421,11 +421,13 @@ class PlayState extends MusicBeatState
 			gfGroup.add(gf);
 		}
 
-		dad = new Character(0, 0, SONG.player2);
+		var switchSides:Bool = chartingMode && chartingModeSwitchSides;
+		
+		dad = new Character(0, 0, switchSides ? SONG.player1 : SONG.player2);
 		startCharacterPos(dad, true);
 		dadGroup.add(dad);
-
-		boyfriend = new Character(0, 0, SONG.player1, true);
+		
+		boyfriend = new Character(0, 0, switchSides ? SONG.player2 : SONG.player1, true);
 		startCharacterPos(boyfriend);
 		boyfriendGroup.add(boyfriend);
 		
@@ -1413,7 +1415,7 @@ class PlayState extends MusicBeatState
 				var isAlt: Bool = section.altAnim && !gottaHitNote;
 				swagNote.gfNote = (section.gfSection && gottaHitNote == section.mustHitSection);
 				swagNote.animSuffix = isAlt ? "-alt" : "";
-				swagNote.mustPress = gottaHitNote;
+				swagNote.mustPress = chartingMode && chartingModeSwitchSides ? !gottaHitNote : gottaHitNote;
 				swagNote.sustainLength = holdLength;
 				swagNote.noteType = noteType;
 	
