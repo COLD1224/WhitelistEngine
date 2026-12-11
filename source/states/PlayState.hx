@@ -189,6 +189,7 @@ class PlayState extends MusicBeatState
 	private var updateTime:Bool = true;
 	public static var changedDifficulty:Bool = false;
 	public static var chartingMode:Bool = false;
+	public static var chartingModeSwitchSides:Bool = false;
 
 	//Gameplay settings
 	public var healthGain:Float = 1;
