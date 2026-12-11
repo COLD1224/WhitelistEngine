@@ -3463,6 +3463,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 	var playerDropDown:PsychUIDropDownMenu;
 	var opponentDropDown:PsychUIDropDownMenu;
 	var girlfriendDropDown:PsychUIDropDownMenu;
+	var switchSidesCheckBox:PsychUICheckBox;
 	
 	function addSongTab()
 	{
@@ -3588,6 +3589,12 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 			PlayState.SONG.gfVersion = character;
 			trace('selected $character');
 		});
+
+		switchSidesCheckBox = new PsychUICheckBox(objX, objY + 120, 'Switch Sides', 100, function()
+		{
+			PlayState.chartingModeSwitchSides = switchSidesCheckBox.checked;
+		});
+		tab_group.add(switchSidesCheckBox);
 		
 		tab_group.add(new FlxText(bpmStepper.x, bpmStepper.y - 15, 50, 'BPM:'));
 		tab_group.add(new FlxText(scrollSpeedStepper.x, scrollSpeedStepper.y - 15, 80, 'Scroll Speed:'));
