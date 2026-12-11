@@ -5215,6 +5215,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 		updateChartData();
 		StageData.loadDirectory(PlayState.SONG);
 		PlayState.chartingMode = true;
+		PlayState.chartingModeSwitchSides = switchSidesCheckBox.checked;
 		LoadingState.loadAndSwitchState(new PlayState());
 		ClientPrefs.toggleVolumeKeys(true);
 	}
