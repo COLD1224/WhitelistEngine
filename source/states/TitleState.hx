@@ -2,6 +2,7 @@ package states;
 
 import backend.WeekData;
 
+import states.editors.content.Prompt;
 import flixel.input.keyboard.FlxKey;
 import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.graphics.frames.FlxFrame;
@@ -109,7 +110,10 @@ class TitleState extends MusicBeatState
 			MusicBeatState.switchState(new FlashingState());
 		}
 		else
-			startIntro();
+		{
+		    startIntro();
+		    showModdingWarning();
+		}
 		#end
 	}
 
@@ -211,6 +215,20 @@ class TitleState extends MusicBeatState
 			initialized = true;
 
 		// credGroup.add(credTextShit);
+	}
+
+	function showModdingWarning()
+	{
+	    if (FlxG.save.data.moddingWarningShown == true)
+	        return;
+	
+	    FlxG.save.data.moddingWarningShown = true;
+	    FlxG.save.flush();
+	
+	    openSubState(new Prompt(
+	        'If Youre Here For Modding:\nDont forget your saves from editors are in the saves folder!',
+	        function() {}
+	    ));
 	}
 
 	// JSON data
